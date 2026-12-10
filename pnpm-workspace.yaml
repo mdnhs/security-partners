@@ -11,3 +11,10 @@ allowBuilds:
 # at least 14 days old, like every dependency) until the SDK moves.
 overrides:
   "@ai-sdk/provider-utils>undici": 7.30.1
+  # react-email's preview server pulls socket.io, whose engine.io and ws have
+  # denial-of-service bugs below engine.io 6.6.13 (GHSA-v775-f652-7rv6,
+  # GHSA-c8pq-854x-25q2) and ws 8.23.0 (GHSA-37g9-w4hg-h9qr). Pinned exactly
+  # (at least 14 days old) until react-email ships fixed versions.
+  "socket.io>engine.io": 6.6.13
+  "ws@>=8.0.0 <8.23.0": 8.23.0
+  "engine.io>ws": 8.23.0
