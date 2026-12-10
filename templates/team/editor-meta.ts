@@ -25,7 +25,7 @@ export const teamEditorMeta: EditorMeta = {
     },
     "leadership.photoPlaceholder": {
       label: "Photo placeholder",
-      help: "Shown behind every team photo (also on the home page).",
+      help: "Shown behind every team photo while it loads (also on the home page). A member with no photo shows no picture at all.",
     },
     officers: {
       label: "Officers section",

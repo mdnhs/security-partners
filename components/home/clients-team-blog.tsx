@@ -105,19 +105,20 @@ export function Team({
                 stack ? "w-full" : "w-[300px]"
               )}
             >
-              <div className="relative h-60 shrink-0 overflow-hidden sm:h-72 sm:h-full sm:w-[240px]">
-                <div
-                  data-parallax
-                  className="absolute inset-x-0 -top-[8%] h-[116%] will-change-transform"
-                >
-                  <Image
-                    src={photoPlaceholder}
-                    alt=""
-                    fill
-                    sizes="(min-width: 640px) 240px, 100vw"
-                    className="object-cover"
-                  />
-                  {member.photo && (
+              {/* No photo, no photo column: the card shows its text only. */}
+              {member.photo && (
+                <div className="relative h-60 shrink-0 overflow-hidden sm:h-72 sm:h-full sm:w-[240px]">
+                  <div
+                    data-parallax
+                    className="absolute inset-x-0 -top-[8%] h-[116%] will-change-transform"
+                  >
+                    <Image
+                      src={photoPlaceholder}
+                      alt=""
+                      fill
+                      sizes="(min-width: 640px) 240px, 100vw"
+                      className="object-cover"
+                    />
                     <Image
                       src={member.photo}
                       alt={member.name}
@@ -125,9 +126,9 @@ export function Team({
                       sizes="(min-width: 640px) 240px, 100vw"
                       className="object-cover"
                     />
-                  )}
+                  </div>
                 </div>
-              </div>
+              )}
               <div className="flex flex-1 flex-col gap-3 px-[22px] pt-[22px] pb-6 sm:gap-3.5 sm:px-8 sm:pt-8 sm:pb-7">
                 <div className="flex flex-col gap-1 sm:pt-1.5">
                   <h3 className="text-xl leading-[25px] font-black text-white sm:text-[22px] sm:leading-[normal]">
