@@ -117,6 +117,7 @@ export function chromeView(s: ChromeSources): ChromeView {
         heading: footer.contactHeading,
         addressLine1: contact.addressLine1,
         addressLine2: contact.addressLine2,
+        mapsHref: contact.mapsHref,
         telLabel: footer.contact.telLabel,
         office: contact.office,
         officeHref: String(values.officeHref),
@@ -211,6 +212,7 @@ export function contactSectionView(s: SiteSources): ContactProps {
     eyebrow: section.eyebrow,
     heading: section.heading,
     intro: section.intro,
+    directionsHref: s.settings.contact.mapsHref,
     infoItems: section.infoItems.map((item) => ({
       title: item.title,
       icon: item.icon.url,

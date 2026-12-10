@@ -13,6 +13,7 @@ const footer = (
     heading: "Contact",
     addressLine1: "1",
     addressLine2: "2",
+    mapsHref: "https://maps.example/",
     telLabel: "Tel",
     office: "1",
     officeHref: "tel:1",

@@ -17,6 +17,8 @@ export type ContactProps = {
     icon: string
     lines: { text: string; href?: string }[]
   }[]
+  /** The "Directions" shortcut (settings.contact.mapsHref). */
+  directionsHref: string
   form: ContactFormProps
 }
 
@@ -25,6 +27,7 @@ export function Contact({
   heading,
   intro,
   infoItems,
+  directionsHref,
   form,
 }: ContactProps) {
   return (
@@ -44,7 +47,7 @@ export function Contact({
             className="md:[&_h2]:text-[36px] [&_p:last-child]:text-base"
             description={intro}
           />
-          <QuickActions infoItems={infoItems} />
+          <QuickActions infoItems={infoItems} directionsHref={directionsHref} />
           <div className="rounded-[20px] border border-brand-line p-5 md:rounded-none md:border-0 md:p-0">
             <ContactForm {...form} />
           </div>
@@ -95,7 +98,10 @@ export function Contact({
 }
 
 /** Phone-only shortcuts above the form: call, email, directions. */
-function QuickActions({ infoItems }: { infoItems: ContactProps["infoItems"] }) {
+function QuickActions({
+  infoItems,
+  directionsHref,
+}: Pick<ContactProps, "infoItems" | "directionsHref">) {
   const hrefs = infoItems.flatMap((item) => item.lines.map((l) => l.href ?? ""))
   const tel = hrefs.find((h) => h.startsWith("tel:"))
   const mail = hrefs.find((h) => h.startsWith("mailto:"))
@@ -106,15 +112,19 @@ function QuickActions({ infoItems }: { infoItems: ContactProps["infoItems"] }) {
       Icon: Navigation,
       label: "Directions",
       sub: "Mountmellick",
-      href: "https://www.google.com/maps/search/?api=1&query=Security+Partners+Ltd+Mountmellick",
+      href: directionsHref,
+      external: true,
     },
   ].filter((a) => a.href)
   return (
     <div className="flex gap-2.5 md:hidden">
-      {actions.map(({ Icon, label, sub, href }) => (
+      {actions.map(({ Icon, label, sub, href, external }) => (
         <a
           key={label}
           href={href}
+          {...(external
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
           className="flex min-w-0 flex-1 flex-col items-center gap-2 rounded-2xl border border-brand-line bg-brand-surface px-1.5 py-3.5 text-center"
         >
           <span className="flex size-10 items-center justify-center rounded-full bg-brand-green text-white">

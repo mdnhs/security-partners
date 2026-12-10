@@ -38,6 +38,7 @@ describe("view builders reproduce the static site's data (fixture sources)", () 
       "/contact",
     ])
     expect(chrome.footer.contact.officeHref).toBe("tel:+353578697670")
+    expect(chrome.footer.contact.mapsHref).toBe(s.settings.contact.mapsHref)
     expect(chrome.footer.group.companies.map((c) => c.logo)).toEqual([
       "/images/group-mjs-eco.png",
       "/images/group-cleaning-partners.png",
@@ -74,6 +75,7 @@ describe("view builders reproduce the static site's data (fixture sources)", () 
     })
     expect(view.team.photoPlaceholder).toBe("/images/team-temp.jpg")
     expect(view.map.href).toBe(s.settings.contact.mapsHref)
+    expect(view.contact.directionsHref).toBe(s.settings.contact.mapsHref)
   })
 
   it("contact section and departments interpolate contact values", () => {

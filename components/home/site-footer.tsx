@@ -29,6 +29,8 @@ export type SiteFooterProps = {
     heading: string
     addressLine1: string
     addressLine2: string
+    /** Google Maps link for the address (settings.contact.mapsHref). */
+    mapsHref: string
     telLabel: string
     office: string
     officeHref: string
@@ -111,13 +113,18 @@ export function SiteFooter({
 
           <address className="flex flex-col gap-3 not-italic max-md:col-span-2 md:hidden">
             <p className={headingClass}>{contact.heading}</p>
-            <p className="flex items-start gap-2.5 text-sm leading-5 text-white/85">
+            <a
+              href={contact.mapsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-2.5 text-sm leading-5 text-white/85"
+            >
               <MapPin
                 aria-hidden
                 className="size-[18px] shrink-0 text-brand-green"
               />
               {`${contact.addressLine1}, ${contact.addressLine2}`}
-            </p>
+            </a>
             <a
               href={contact.officeHref}
               className="flex items-start gap-2.5 text-sm leading-5 text-white/85"
@@ -152,8 +159,15 @@ export function SiteFooter({
 
           <address className="flex flex-1 flex-col gap-3.5 not-italic max-md:hidden">
             <p className={headingClass}>{contact.heading}</p>
-            <p className={linkClass}>{contact.addressLine1}</p>
-            <p className={linkClass}>{contact.addressLine2}</p>
+            <a
+              href={contact.mapsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${linkClass} flex flex-col gap-3.5`}
+            >
+              <span>{contact.addressLine1}</span>
+              <span>{contact.addressLine2}</span>
+            </a>
             <a href={contact.officeHref} className={linkClass}>
               {`${contact.telLabel} `}
               {contact.office}
