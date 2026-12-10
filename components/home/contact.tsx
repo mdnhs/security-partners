@@ -69,6 +69,9 @@ export function Contact({
                     <a
                       key={line.text}
                       href={line.href}
+                      {...(/^https?:/.test(line.href)
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
                       className="text-sm leading-[21px] break-words text-white/85 hover:text-white hover:underline md:text-[15px] md:leading-normal"
                     >
                       {line.text}

@@ -148,7 +148,10 @@ export function settingsFixture(media: MediaLookup): SettingsFixture {
         {
           title: "Address",
           icon: media("/images/pin.svg"),
-          lines: [{ text: "{addressLine1}" }, { text: "{addressLine2}" }],
+          lines: [
+            { text: "{addressLine1}", href: "{mapsHref}" },
+            { text: "{addressLine2}", href: "{mapsHref}" },
+          ],
         },
         {
           title: "Operations",

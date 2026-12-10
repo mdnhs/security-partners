@@ -86,8 +86,8 @@ describe("view builders reproduce the static site's data (fixture sources)", () 
       { text: "(085) 8018746", href: "tel:+353858018746" },
     ])
     expect(view.contact.infoItems[2].lines).toEqual([
-      { text: "Derryguile, Mountmellick" },
-      { text: "Co. Laois, R32 YX49" },
+      { text: "Derryguile, Mountmellick", href: s.settings.contact.mapsHref },
+      { text: "Co. Laois, R32 YX49", href: s.settings.contact.mapsHref },
     ])
     expect(view.contact.infoItems[3].lines).toEqual([
       { text: "Tel: 057 8697670 Ext 2", href: "tel:+353578697670" },
